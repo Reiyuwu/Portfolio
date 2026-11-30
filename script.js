@@ -1,8 +1,10 @@
+const prefersDark =
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-color-scheme: dark)").matches;
+
 document.documentElement.classList.toggle(
   "dark",
-  localStorage.theme === "dark" ||
-    (!("theme" in localStorage) &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches)
+  localStorage.theme === "dark" || (!("theme" in localStorage) && prefersDark)
 );
 
 let themeBtn = document.getElementById("toggle-theme");
@@ -127,21 +129,26 @@ if (typeof ApexCharts !== "undefined") {
   const chartElement = document.getElementById("pie-chart");
 
   if (chartElement) {
-    const observer = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const chart = new ApexCharts(chartElement, getChartOptions());
-            chart.render();
+    const renderChart = () =>
+      new ApexCharts(chartElement, getChartOptions()).render();
 
-            observer.unobserve(chartElement);
-          }
-        });
-      },
-      { threshold: 1 }
-    );
+    if (typeof IntersectionObserver === "function") {
+      const observer = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              renderChart();
+              observer.unobserve(chartElement);
+            }
+          });
+        },
+        { threshold: 1 }
+      );
 
-    observer.observe(chartElement);
+      observer.observe(chartElement);
+    } else {
+      renderChart();
+    }
   }
 }
 
@@ -189,6 +196,27 @@ window.addEventListener("mousemove", mouseMoveHandler);
 const projectLightbox = document.getElementById("project-lightbox");
 const projectLightboxImage = document.getElementById("project-lightbox-image");
 const closeProjectLightbox = document.getElementById("close-project-lightbox");
+const hasNativeDialog =
+  typeof projectLightbox.showModal === "function" &&
+  typeof projectLightbox.close === "function";
+
+const openProjectLightbox = () => {
+  if (hasNativeDialog) {
+    projectLightbox.showModal();
+  } else {
+    projectLightbox.classList.add("fallback-lightbox");
+    projectLightbox.setAttribute("open", "");
+  }
+};
+
+const closeProjectLightboxDialog = () => {
+  if (hasNativeDialog) {
+    projectLightbox.close();
+  } else {
+    projectLightbox.removeAttribute("open");
+    projectLightbox.classList.remove("fallback-lightbox");
+  }
+};
 
 document.querySelectorAll(".project-image").forEach((image) => {
   image.addEventListener("click", (event) => {
@@ -196,17 +224,25 @@ document.querySelectorAll(".project-image").forEach((image) => {
     event.stopPropagation();
     projectLightboxImage.src = image.src;
     projectLightboxImage.alt = image.alt;
-    projectLightbox.showModal();
+    openProjectLightbox();
   });
 });
 
-closeProjectLightbox.addEventListener("click", () => projectLightbox.close());
+closeProjectLightbox.addEventListener("click", closeProjectLightboxDialog);
 
 projectLightbox.addEventListener("click", (event) => {
   if (event.target === projectLightbox) {
-    projectLightbox.close();
+    closeProjectLightboxDialog();
   }
 });
+
+if (!hasNativeDialog) {
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && projectLightbox.hasAttribute("open")) {
+      closeProjectLightboxDialog();
+    }
+  });
+}
 
 const contactForm = document.getElementById("contact-form");
 

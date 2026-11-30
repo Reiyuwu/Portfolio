@@ -63,11 +63,18 @@
 }
 .text-border {
   -webkit-text-stroke: 1px black;
-  color: transparent;
+  color: #1f2937;
 }
 .text-border-white {
   -webkit-text-stroke: 1px white;
-  color: transparent;
+  color: white;
+}
+
+@supports (-webkit-text-stroke: 1px black) {
+  .text-border,
+  .text-border-white {
+    color: transparent;
+  }
 }
 
 .animate-rotate-left {
@@ -143,6 +150,72 @@ body {
   scroll-behavior: smooth;
   transition: background-color 1s ease-in-out;
 }
+
+html {
+  scrollbar-width: none;
+}
+
+#sidebar {
+  height: 100vh;
+  height: 100svh;
+}
+
+#hero {
+  height: 88vh;
+  height: 88svh;
+}
+
+.blob {
+  height: 0;
+  padding-bottom: 50%;
+}
+
+@supports (aspect-ratio: 1 / 1) {
+  .blob {
+    height: auto;
+    padding-bottom: 0;
+  }
+}
+
+.font-popins-black {
+  font-family: "popins-black", Arial, sans-serif;
+}
+
+.font-popins-bold {
+  font-family: "popins-bold", Arial, sans-serif;
+}
+
+.font-popins-medium {
+  font-family: "popins-medium", Arial, sans-serif;
+}
+
+.font-popins-regular {
+  font-family: "popins-regular", Arial, sans-serif;
+}
+
+.font-popins-semibold {
+  font-family: "popins-semibold", Arial, sans-serif;
+}
+
+#project-lightbox:not([open]) {
+  display: none;
+}
+
+#project-lightbox.fallback-lightbox {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 1000;
+}
+
 .hero-copy {
   position: relative;
   left: 10px;

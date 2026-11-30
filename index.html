@@ -404,17 +404,22 @@
             class="w-full h-full max-h-[92vh] object-contain rounded-lg" />
     </dialog>
 
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.46.0/dist/apexcharts.min.js"></script>
+    <script>
+        if (typeof AOS !== "undefined") {
+            AOS.init({
+                duration: 1000,
+                easing: "ease",
+                once: false,
+            });
+        } else {
+            document.querySelectorAll("[data-aos]").forEach((element) => {
+                element.removeAttribute("data-aos");
+            });
+        }
+    </script>
+    <script src="script.js"></script>
 </body>
 
 </html>
-
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.46.0/dist/apexcharts.min.js"></script>
-<script>
-    AOS.init({
-        duration: 1000,
-        easing: 'ease',
-        once: false,
-    });
-</script>
-<script src="script.js"></script>
