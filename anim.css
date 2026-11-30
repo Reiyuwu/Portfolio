@@ -145,7 +145,7 @@ body {
 }
 .download-cv-button {
   position: relative;
-  top: 6px;
+  top: 12px;
   display: inline-flex;
   align-items: center;
   gap: 1rem;
