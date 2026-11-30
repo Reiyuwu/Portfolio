@@ -143,6 +143,11 @@ body {
   scroll-behavior: smooth;
   transition: background-color 1s ease-in-out;
 }
+.hero-copy {
+  position: relative;
+  left: -6px;
+}
+
 .download-cv-button {
   position: relative;
   top: 12px;
