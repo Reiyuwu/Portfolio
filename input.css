@@ -20,6 +20,15 @@ html,
 body {
   scroll-behavior: smooth;
 }
+
+.live-demo-link {
+  color: #15803d;
+}
+
+.dark .live-demo-link {
+  color: #4ade80;
+}
+
 @font-face {
   font-family: "popins-black";
   src: url("./assets/fonts/Poppins-Black.ttf");
