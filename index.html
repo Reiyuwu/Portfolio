@@ -279,53 +279,39 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full">
                         <!-- project1 -->
                         <a href="https://www.alabfireresponse.dev/" data-aos="fade-up" target="_blank" rel="noopener noreferrer"
-                            class="group border-2  dark:border-gray-700 p-4 rounded-lg hover:shadow-lg hover:scale-105 transition duration-300">
+                            class="group border-2 dark:border-gray-700 p-4 rounded-lg hover:shadow-lg hover:scale-105 transition duration-300 flex flex-col h-full">
                             <div class="overflow-hidden">
                                 <img src="assets/images/project-1.png" alt="ALAB Fire Response project"
-                                    class="w-full h-48 object-cover mb-4 rounded-md transition-transform duration-300 transform scale-105 group-hover:scale-100" />
+                                    class="project-image cursor-zoom-in w-full h-48 object-cover mb-4 rounded-md transition-transform duration-300 transform scale-105 group-hover:scale-100" />
                             </div>
                             <h2 class="text-base font-popins-bold">ALAB Fire Response</h2>
 
-                            <p class="text-sm  mt-2">
+                            <p class="text-sm mt-2 flex-1">
                                 ALAB is a fire reporting and response coordination application for the Bureau of Fire
                                 Protection (BFP) in Antique. It connects residents, municipal fire stations, provincial
                                 BFP personnel, and field responders through a shared system for incident information.
                             </p>
-                            <p class="float-right mt-2 text-sm font-popins-semibold">
+                            <p class="mt-4 text-sm font-popins-semibold self-end">
                                 <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Live Demo
                             </p>
                         </a>
                         <!-- project2 -->
-                        <a href="#" data-aos="fade-up"
-                            class="group border-2  dark:border-gray-700 p-4 rounded-lg hover:shadow-lg hover:scale-105 transition duration-300">
+                        <a href="https://alertodao.pages.dev/home" data-aos="fade-up" target="_blank" rel="noopener noreferrer"
+                            class="group border-2 dark:border-gray-700 p-4 rounded-lg hover:shadow-lg hover:scale-105 transition duration-300 flex flex-col h-full">
                             <div class="overflow-hidden">
-                                <img src="assets/images/image-placeholder.webp" alt="project1"
-                                    class="w-full h-48 object-cover mb-4 rounded-md transition-transform duration-300 transform scale-105 group-hover:scale-100" />
+                                <img src="assets/images/alertdao.png" alt="AlertDao project"
+                                    class="project-image cursor-zoom-in w-full h-48 object-cover mb-4 rounded-md transition-transform duration-300 transform scale-105 group-hover:scale-100" />
                             </div>
-                            <h2 class="text-base  font-popins-bold">project-2</h2>
+                            <h2 class="text-base  font-popins-bold">AlertDao</h2>
 
-                            <p class="text-sm mt-2">
-                                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Omnis, qui officia obcaecati
-                                quod laborum rem itaque, mollitia atque, labore accusantium similique maiores amet
-                                quisquam error. Nobis harum esse officiis aliquid!
+                            <p class="text-sm mt-2 flex-1">
+                                AlertoDAO is a community based emergency reporting platform that enables residents to
+                                submit geo tagged incident reports with photos and helps responders manage incidents,
+                                track reports, and coordinate faster emergency response.
                             </p>
-                            <p class="float-right "><i class=" fa-solid fa-code"></i></i></p>
-                        </a>
-                        <!-- project3 -->
-                        <a href="#" data-aos="fade-up"
-                            class="group border-2 dark:border-gray-700 p-4 rounded-lg hover:shadow-lg hover:scale-105 transition duration-300">
-                            <div class="overflow-hidden">
-                                <img src="assets/images/image-placeholder.webp" alt="project1"
-                                    class="w-full h-48 object-cover mb-4 rounded-md transition-transform duration-300 transform scale-105 group-hover:scale-100" />
-                            </div>
-                            <h2 class="text-base font-popins-bold">project-3</h2>
-
-                            <p class="text-sm mt-2">
-                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quidem, dolore quis, fugit
-                                sapiente necessitatibus dolores, ex numquam voluptates iste autem rem quam repellendus
-                                velit eveniet? Quidem corrupti excepturi dolorum a?
+                            <p class="mt-4 text-sm font-popins-semibold self-end">
+                                <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Live Demo
                             </p>
-                            <p class="float-right "><i class=" fa-solid fa-code"></i></i></p>
                         </a>
 
                     </div>
@@ -412,6 +398,15 @@
 
     </footer>
     <!-- FOOTER SECTION -->
+
+    <dialog id="project-lightbox"
+        class="fixed inset-0 m-auto w-[92vw] max-w-5xl max-h-[92vh] bg-transparent p-0 border-0 shadow-none">
+        <button id="close-project-lightbox" type="button"
+            class="absolute right-3 top-3 z-10 w-10 h-10 rounded-full bg-black/70 text-white text-xl"
+            aria-label="Close expanded project image">&times;</button>
+        <img id="project-lightbox-image" src="" alt="Expanded project image"
+            class="w-full h-full max-h-[92vh] object-contain rounded-lg" />
+    </dialog>
 
 </body>
 

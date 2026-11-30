@@ -185,3 +185,25 @@ const mouseMoveHandler = (e) => {
   }, 1000);
 };
 window.addEventListener("mousemove", mouseMoveHandler);
+
+const projectLightbox = document.getElementById("project-lightbox");
+const projectLightboxImage = document.getElementById("project-lightbox-image");
+const closeProjectLightbox = document.getElementById("close-project-lightbox");
+
+document.querySelectorAll(".project-image").forEach((image) => {
+  image.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    projectLightboxImage.src = image.src;
+    projectLightboxImage.alt = image.alt;
+    projectLightbox.showModal();
+  });
+});
+
+closeProjectLightbox.addEventListener("click", () => projectLightbox.close());
+
+projectLightbox.addEventListener("click", (event) => {
+  if (event.target === projectLightbox) {
+    projectLightbox.close();
+  }
+});
