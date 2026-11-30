@@ -207,3 +207,20 @@ projectLightbox.addEventListener("click", (event) => {
     projectLightbox.close();
   }
 });
+
+const contactForm = document.getElementById("contact-form");
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const formData = new FormData(contactForm);
+  const name = formData.get("name");
+  const email = formData.get("email");
+  const message = formData.get("message");
+  const subject = encodeURIComponent(`Portfolio contact from ${name}`);
+  const body = encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+  );
+
+  window.location.href = `mailto:fajardojohnrey8@gmail.com?subject=${subject}&body=${body}`;
+});
