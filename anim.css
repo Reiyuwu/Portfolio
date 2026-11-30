@@ -148,6 +148,10 @@ body {
   overflow: hidden;
 }
 
+.download-cv-button {
+  display: inline-flex;
+}
+
 .mybtn span:nth-child(1) {
   position: absolute;
   top: 0;
