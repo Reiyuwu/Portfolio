@@ -149,9 +149,9 @@ body {
   gap: 1rem;
   height: 3.5rem;
   padding: 0 0.375rem 0 1.25rem;
-  border: 2px solid #7353b5;
+  border: 2px solid #1f2937;
   border-radius: 9999px;
-  color: #111827;
+  color: #1f2937;
   font-size: 0.875rem;
   text-decoration: none;
   text-transform: uppercase;
@@ -163,12 +163,17 @@ body {
 }
 
 .download-cv-button:focus-visible {
-  outline: 2px solid #8b6ad0;
+  outline: 2px solid #4b5563;
   outline-offset: 3px;
 }
 
 .dark .download-cv-button {
+  border-color: #9ca3af;
   color: #f9fafb;
+}
+
+.dark .download-cv-button:focus-visible {
+  outline-color: #d1d5db;
 }
 
 .download-cv-icon {
@@ -179,8 +184,13 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background-color: #7353b5;
+  background-color: #1f2937;
   color: #fff;
+}
+
+.dark .download-cv-icon {
+  background-color: #d1d5db;
+  color: #111827;
 }
 
 .cursor-small-dot {
