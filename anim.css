@@ -221,6 +221,11 @@ html {
   left: 10px;
 }
 
+.hero-social-links {
+  position: relative;
+  left: 6px;
+}
+
 .download-cv-button {
   position: relative;
   left: 6px;
