@@ -2,7 +2,7 @@
   <defs>
     <mask id="moon-cutout" maskUnits="userSpaceOnUse">
       <rect width="448" height="512" fill="white" />
-      <circle cx="304" cy="256" r="180" fill="black" />
+      <circle cx="320" cy="256" r="190" fill="black" />
     </mask>
   </defs>
   <circle cx="224" cy="256" r="210" fill="#111827" mask="url(#moon-cutout)" />
